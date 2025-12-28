@@ -1,0 +1,101 @@
+#include <stdio.h>
+#define MAX 50
+
+char name1[MAX];
+char name2[MAX];
+char arr[MAX];
+
+void userInput(){
+    printf("⚠️ DONNOT USE SMALL LETTERS PLEASE ENTER WITH CAPS ⚠️") ;
+    printf("\n\n NAME THE HANDSOME😎 : ");
+    scanf("%s",name1);
+    printf("\n");
+    printf("NAME THE BEAUTY😍 : ");
+    scanf("%s",name2);
+}
+
+void deleteCommon(){
+    for(int i = 0; name1[i] != '\0'; i++) {
+        for(int j = 0; name2[j] != '\0'; j++) {
+            if(name1[i]==name2[j]){
+                name1[i]='*';
+                name2[j]='*';
+                break;
+            }
+        }
+    }
+    }
+
+void compressName(){
+    int k=0;
+    
+    for (int i = 0; name1[i] != '\0'; i++) {
+        if (name1[i] != '*') {
+            arr[k++] = name1[i];
+        }
+    }
+
+    for (int i = 0; name2[i] != '\0'; i++) {
+        if (name2[i] != '*') {
+            arr[k++] = name2[i];
+        }
+    }
+
+    arr[k] = '\0';
+    printf("%s\n", arr);
+}
+
+int countArr() {
+    int count = 0;
+    while (arr[count] != '\0') {
+        count++;
+    }
+    return count;
+}
+
+void flames(int count){
+
+    while (count > 6) {
+        count = count - 6;
+    }
+
+    switch (count) {
+        case 1:
+            printf("Relationship: CONGRATULATIONS YOU GUYS ARE FRIENDS 😁\n");
+            break;
+        case 2:
+            printf("Relationship: CONGRATULATIONS YOU GUYS ARE LOVE ❤️\n");
+            break;
+        case 3:
+            printf("Relationship: CONGRATULATIONS YOU GUYS HAVE AFFECTION 🙈\n");
+            break;
+        case 4:
+            printf("Relationship: CONGRATULATIONS YOU GUYS HAVE AN HAPPY ENDING = MARRIAGE 💍\n");
+            break;
+        case 5:
+            printf("Relationship: OOPS ENEMY [DON'T WORRY DEAR LOVE STARTS WITH CLASHES🤭 ] \n");
+            break;
+        case 6:
+            printf("Relationship: DAMMNNN SORRY DEAR, SIBLINGS 🫣\n");
+            break;
+        default:
+            printf("Invalid result\n");
+    }
+}
+
+
+int main()
+{
+    userInput();
+    deleteCommon();
+    compressName();
+    
+    int count = countArr();
+    
+    if (count == 0) {
+        printf("No FLAMES result (all letters cancelled)\n");
+    } else {
+        flames(count);
+    }
+    return 0;
+}
